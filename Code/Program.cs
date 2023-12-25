@@ -3,6 +3,7 @@ using System.CodeDom;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -12,28 +13,52 @@ namespace Code
     {
         static void Main(string[] args)
         {
-            int[] nums = { 3,2,4 };
-            var result = TwoSum(nums, 6);
-            foreach(var r in result)
-            {
-                Console.WriteLine(r + " ");
-            }
+            string s = "()";
+            Console.WriteLine(IsValid(s));
+            Console.WriteLine(s);
             Console.ReadLine();
         }
-        public static int[] TwoSum(int[] nums, int target)
+        public static bool IsValid(string s)
         {
-            Dictionary<int, int> map = new Dictionary<int, int>();
-            for (int i = 0; i < nums.Length; i++)
+            int i = 0;
+            Stack<char> stack = new Stack<char>();
+            while (s.Length > i)
             {
-                int complement = target - nums[i];
-                if (map.ContainsKey(complement))
+                if (s[i] == '{' || s[i] == '(' || s[i] == '[')
+                    stack.Push(s[i]);
+                else if(stack.Count == 0)
                 {
-                    return new int[] { map[complement], i };
+                    return false;
                 }
-
-                map[nums[i]] = i;
+                if (s[i] == '}')
+                {
+                    var character = stack.Pop();
+                    if(character != '{')
+                    {
+                        return false;
+                    }
+                }
+                if (s[i] == ')')
+                {
+                    var character = stack.Pop();
+                    if (character != '(')
+                    {
+                        return false;
+                    }
+                }
+                if (s[i] == ']')
+                {
+                    var character = stack.Pop();
+                    if (character != '[')
+                    {
+                        return false;
+                    }
+                }
+                i++;
             }
-            return new int[0];
+            if (stack.Count > 0)
+                return false;
+            return true;
         }
     }
 }
