@@ -13,52 +13,90 @@ namespace Code
     {
         static void Main(string[] args)
         {
-            string s = "()";
-            Console.WriteLine(IsValid(s));
-            Console.WriteLine(s);
+            ListNode l1 = null;
+            ListNode l2 = null;
+            //List<int> li1 = new List<int> { 3, 4 };
+            //List<int> li2 = new List<int> { 2, 4 };
+            //var curNode1 = l1;
+            //for (int i = 0; i < li1.Count(); i++)
+            //{
+            //    var nextNode = new ListNode(li1[i]);
+            //    curNode1.next = nextNode;
+            //    curNode1 = curNode1.next;
+            //}
+            //var curNode2 = l2;
+            //for (int i = 0; i < li2.Count(); i++)
+            //{
+            //    var nextNode = new ListNode(li2[i]);
+            //    curNode2.next = nextNode;
+            //    curNode2 = curNode2.next;
+            //}
+
+            ListNode header = MergeTwoLists(l1, l2);
+            while(header != null)
+            {
+                Console.WriteLine(header.val);
+                header = header.next;
+            }
             Console.ReadLine();
         }
-        public static bool IsValid(string s)
+        public static ListNode MergeTwoLists(ListNode list1, ListNode list2)
         {
-            int i = 0;
-            Stack<char> stack = new Stack<char>();
-            while (s.Length > i)
+            ListNode header;
+            if (list1 == null && list2 == null) { return null; }
+            else if (list1 == null)
             {
-                if (s[i] == '{' || s[i] == '(' || s[i] == '[')
-                    stack.Push(s[i]);
-                else if(stack.Count == 0)
-                {
-                    return false;
-                }
-                if (s[i] == '}')
-                {
-                    var character = stack.Pop();
-                    if(character != '{')
-                    {
-                        return false;
-                    }
-                }
-                if (s[i] == ')')
-                {
-                    var character = stack.Pop();
-                    if (character != '(')
-                    {
-                        return false;
-                    }
-                }
-                if (s[i] == ']')
-                {
-                    var character = stack.Pop();
-                    if (character != '[')
-                    {
-                        return false;
-                    }
-                }
-                i++;
+                return list2;
             }
-            if (stack.Count > 0)
-                return false;
-            return true;
+            else if (list2 == null)
+                return list1;
+            if(list1.val < list2.val)
+            {
+                header = list1;
+                list1 = list1.next;
+            } 
+            else
+            {
+                header = list2;
+                list2 = list2.next;
+            }
+            var curNode = header;
+            while (list1 != null || list2 != null)
+            { 
+                if(list1 == null)
+                {
+                    curNode.next = list2;
+                    break;
+                }
+                if (list2 == null)
+                {
+                    curNode.next = list1;
+                    break;
+                }
+                if (list1.val < list2.val)
+                {
+                    curNode.next = list1;
+                    list1 = list1.next;
+                }
+                else
+                {
+                    curNode.next = list2;
+                    list2 = list2.next;
+                }
+                curNode = curNode.next;
+            }
+            return header;
         }
+        public class ListNode
+        {
+            public int val;
+            public ListNode next;
+            public ListNode(int val = 0, ListNode next = null)
+            {
+                this.val = val;
+                this.next = next;
+            }
+        }
+
     }
 }
