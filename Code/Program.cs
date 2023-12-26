@@ -13,46 +13,32 @@ namespace Code
     {
         static void Main(string[] args)
         {
-            string s = "Marge, let's \"[went].\" I await {news} telegram.";
-            var b = IsPalindrome(s);
-            Console.WriteLine(b);
+            
             Console.ReadLine();
         }
-        public void abc()
+        public class TreeNode
         {
+            public int val;
+            public TreeNode left;
+            public TreeNode right;
+            public TreeNode(int val = 0, TreeNode left = null, TreeNode right = null)
+            {
+                this.val = val;
+                this.left = left;
+                this.right = right;
+            }
+        }
+        public TreeNode InvertTree(TreeNode root)
+        {
+            if(root == null) return null;
+            var left = root.left;
+            var right = root.right;
+            root.left = right;
+            root.right = left;
+            InvertTree(root.right);
+            InvertTree(root.left);
+            return root;
+        }
 
-        }
-        public static bool IsNumberOrCharacter(char  c)
-        {
-            if (c >= 48 && c <= 57) return true;
-            if(c >= 97 && c <= 122) return true;
-            return false;
-        }
-        public static bool IsSymmetry(string s)
-        {
-            int i = 0, j = s.Length - 1;
-            while(i < j)
-            {
-                if (s[i] != s[j])
-                    return false;
-                i++; j--;
-            }
-            return true;
-        }
-        public static bool IsPalindrome(string s)
-        {
-            s = s.ToLower();
-            int i = 0;
-            string a = "";
-            while(i < s.Length)
-            {
-                if (IsNumberOrCharacter(s[i]))
-                {
-                    a += s[i];
-                }
-                i++;
-            }
-            return IsSymmetry(a);
-        }
     }
 }
