@@ -13,32 +13,49 @@ namespace Code
     {
         static void Main(string[] args)
         {
-            
+            int[] nums = { -1, 0, 3, 5, 9, 12 };
+            int target = 9;
+            int result = Search(nums, target);
+            Console.WriteLine(result);
             Console.ReadLine();
         }
-        public class TreeNode
-        {
-            public int val;
-            public TreeNode left;
-            public TreeNode right;
-            public TreeNode(int val = 0, TreeNode left = null, TreeNode right = null)
-            {
-                this.val = val;
-                this.left = left;
-                this.right = right;
-            }
-        }
-        public TreeNode InvertTree(TreeNode root)
-        {
-            if(root == null) return null;
-            var left = root.left;
-            var right = root.right;
-            root.left = right;
-            root.right = left;
-            InvertTree(root.right);
-            InvertTree(root.left);
-            return root;
-        }
 
+        static int Search(int[] nums, int target)
+        {
+
+            int cur_idx = nums.Count() / 2;
+            int left = 0;
+            int right = nums.Count() - 1;
+
+
+            while (left <= right)
+            {
+
+                Console.WriteLine($"{left} {right}");
+
+                if (target > nums[cur_idx])
+                {
+
+                    left = cur_idx + 1;
+
+                }
+                else if (target < nums[cur_idx])
+                {
+
+                    right = cur_idx - 1;
+
+                }
+                else
+                {
+                    return cur_idx;
+                }
+
+                cur_idx = (right + left) / 2;
+
+            }
+
+            return -1;
+
+        }
     }
 }
