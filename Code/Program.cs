@@ -13,32 +13,38 @@ namespace Code
     {
         static void Main(string[] args)
         {
-            
             Console.ReadLine();
         }
-        public class TreeNode
-        {
-            public int val;
-            public TreeNode left;
-            public TreeNode right;
-            public TreeNode(int val = 0, TreeNode left = null, TreeNode right = null)
-            {
-                this.val = val;
-                this.left = left;
-                this.right = right;
-            }
-        }
-        public TreeNode InvertTree(TreeNode root)
-        {
-            if(root == null) return null;
-            var left = root.left;
-            var right = root.right;
-            root.left = right;
-            root.right = left;
-            InvertTree(root.right);
-            InvertTree(root.left);
-            return root;
-        }
 
+        public bool IsAnagram(string s, string t)
+        {
+            if (s.Length != t.Length) return false;
+
+            Dictionary<char, int> map = new Dictionary<char, int>();
+            foreach (char c in s)
+            {
+                if (map.ContainsKey(c))
+                {
+                    map[c]++;
+                }
+                else
+                {
+                    map.Add(c, 1);
+                }
+            }
+
+            foreach (char c in t)
+            {
+                if (map.ContainsKey(c))
+                {
+                    map[c]--;
+                    if (map[c] < 0)
+                        return false;
+                }
+                else
+                    return false;
+            }
+            return true;
+        }
     }
 }
