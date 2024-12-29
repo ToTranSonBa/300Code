@@ -15,47 +15,42 @@ namespace Code
         {
             int[] nums = { -1, 0, 3, 5, 9, 12 };
             int target = 9;
-            int result = Search(nums, target);
-            Console.WriteLine(result);
+
             Console.ReadLine();
         }
 
-        static int Search(int[] nums, int target)
+        public int[][] FloodFill(int[][] image, int sr, int sc, int color)
         {
-
-            int cur_idx = nums.Count() / 2;
-            int left = 0;
-            int right = nums.Count() - 1;
-
-
-            while (left <= right)
+            int rowLength = image.Length;
+            int colLength = image[0].Length;
+            int newColor = color;
+            int oldColor = image[sr][sc];
+            if (oldColor == newColor)
             {
-
-                Console.WriteLine($"{left} {right}");
-
-                if (target > nums[cur_idx])
-                {
-
-                    left = cur_idx + 1;
-
-                }
-                else if (target < nums[cur_idx])
-                {
-
-                    right = cur_idx - 1;
-
-                }
-                else
-                {
-                    return cur_idx;
-                }
-
-                cur_idx = (right + left) / 2;
-
+                return image;
             }
+            var map = new Queue<(int Row, int Col)>();
+            map.Enqueue((sr, sc));
 
-            return -1;
+            var shifts = new List<(int, int)>() { (-1, 0), (0, -1), (1, 0), (0, 1) }; 
 
+            while (map.Count > 0)
+            {
+                var pixel = map.Dequeue();
+                image[pixel.Row][pixel.Col] = newColor;
+
+                foreach(var p in shifts)
+                {
+                    int r = pixel.Row + p.Item1;
+                    int c = pixel.Col + p.Item2;
+                    if (r >= 0 && r < rowLength && c < colLength && c >= 0 && image[r][c] == oldColor)
+                    {
+                        map.Enqueue((r, c));
+                    }    
+                }
+            }
+            return image;
         }
+
     }
 }
