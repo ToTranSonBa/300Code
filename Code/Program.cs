@@ -20,23 +20,33 @@ namespace Code
             public TreeNode(int x) { val = x; }
         }
 
-
-        public TreeNode LowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q)
+        public bool IsBalanced(TreeNode root)
         {
-            if (root == null) return null;
+            if (root == null) return true;
 
-            // Nếu cả hai nút nhỏ hơn root, tiếp tục tìm ở cây con bên trái
-            if (p.val < root.val && q.val < root.val)
-                return LowestCommonAncestor(root.left, p, q);
+            int leftLevel = FindMaxLevel(root.left, 0);
+            int rightLevel = FindMaxLevel(root.right, 0);
 
-            // Nếu cả hai nút lớn hơn root, tiếp tục tìm ở cây con bên phải
-            if (p.val > root.val && q.val > root.val)
-                return LowestCommonAncestor(root.right, p, q);
+            if (Math.Abs(leftLevel - rightLevel) > 1)
+                return false;
+            else
+                return IsBalanced(root.left) && IsBalanced(root.right);
 
-            // Nếu một nút ở bên trái và một nút ở bên phải, root chính là LCA
-            return root;
         }
 
+        public int FindMaxLevel(TreeNode root, int level)
+        {
+            if (root == null)
+            {
+                return level;
+            }
+
+            int leftLevel = FindMaxLevel(root.left, level + 1);
+
+            int rightLevel = FindMaxLevel(root.right, level + 1);
+
+            return leftLevel > rightLevel ? leftLevel : rightLevel;
+        }
 
     }
 }
