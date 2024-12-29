@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Collections;
 
 namespace Code
 {
@@ -12,34 +12,53 @@ namespace Code
             Console.ReadLine();
         }
 
-        public class ListNode
-        {
-            public int val;
-            public ListNode next;
-            public ListNode(int x)
-            {
-                val = x;
-                next = null;
-            }
-        }
+        /**
+         * Your MyQueue object will be instantiated and called as such:
+         * MyQueue obj = new MyQueue();
+         * obj.Push(x);
+         * int param_2 = obj.Pop();
+         * int param_3 = obj.Peek();
+         * bool param_4 = obj.Empty();
+         */
 
-        public bool HasCycle(ListNode head)
+
+        public class MyQueue
         {
-            // có thể tham khảo thuật toán Floyd’s Cycle Detection Algorithm
-            if (head == null) return false;
-            List<ListNode> list = new List<ListNode>();
-            list.Add(head);
-            var curNode = head.next;
-            while (curNode != null)
+            private Stack _stack_1;
+            private Stack _stack_2;
+            public MyQueue()
             {
-                if (list.Contains(curNode))
-                {
-                    return true;
-                }
-                list.Add(curNode);
-                curNode = curNode.next;
+                _stack_1 = new Stack();
+                _stack_2 = new Stack();
             }
-            return false;
+
+            public void Push(int x)
+            {
+                for (int i = 0, n = _stack_1.Count; i < n; i++)
+                {
+                    _stack_2.Push(_stack_1.Pop());
+                }
+                _stack_1.Push(x);
+                for (int i = 0, n = _stack_2.Count; i < n; i++)
+                {
+                    _stack_1.Push(_stack_2.Pop());
+                }
+
+            }
+            public int Pop()
+            {
+                return (int)_stack_1.Pop();
+            }
+
+            public int Peek()
+            {
+                return (int)_stack_1.Peek();
+            }
+
+            public bool Empty()
+            {
+                return _stack_1.Count == 0;
+            }
         }
 
     }
