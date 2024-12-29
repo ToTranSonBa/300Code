@@ -1,11 +1,4 @@
 ﻿using System;
-using System.CodeDom;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Code
 {
@@ -18,25 +11,32 @@ namespace Code
             Console.ReadLine();
         }
 
-        public int MaxSubArray(int[] nums)
-        {
-            int sum = 0;
-            int maxSum = nums[0];
 
-            for (int i = 0; i < nums.Length; i++)
-            {
-                sum += nums[i];
-                if (nums[i] > sum)
-                {
-                    sum = nums[i];
-                }
-                if (sum > maxSum)
-                {
-                    maxSum = sum;
-                }
-            }
-            return maxSum;
+        public class TreeNode
+        {
+            public int val;
+            public TreeNode left;
+            public TreeNode right;
+            public TreeNode(int x) { val = x; }
         }
+
+
+        public TreeNode LowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q)
+        {
+            if (root == null) return null;
+
+            // Nếu cả hai nút nhỏ hơn root, tiếp tục tìm ở cây con bên trái
+            if (p.val < root.val && q.val < root.val)
+                return LowestCommonAncestor(root.left, p, q);
+
+            // Nếu cả hai nút lớn hơn root, tiếp tục tìm ở cây con bên phải
+            if (p.val > root.val && q.val > root.val)
+                return LowestCommonAncestor(root.right, p, q);
+
+            // Nếu một nút ở bên trái và một nút ở bên phải, root chính là LCA
+            return root;
+        }
+
 
     }
 }
