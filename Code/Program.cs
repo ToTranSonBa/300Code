@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Code
 {
@@ -11,41 +12,34 @@ namespace Code
             Console.ReadLine();
         }
 
-
-        public class TreeNode
+        public class ListNode
         {
             public int val;
-            public TreeNode left;
-            public TreeNode right;
-            public TreeNode(int x) { val = x; }
-        }
-
-        public bool IsBalanced(TreeNode root)
-        {
-            if (root == null) return true;
-
-            int leftLevel = FindMaxLevel(root.left, 0);
-            int rightLevel = FindMaxLevel(root.right, 0);
-
-            if (Math.Abs(leftLevel - rightLevel) > 1)
-                return false;
-            else
-                return IsBalanced(root.left) && IsBalanced(root.right);
-
-        }
-
-        public int FindMaxLevel(TreeNode root, int level)
-        {
-            if (root == null)
+            public ListNode next;
+            public ListNode(int x)
             {
-                return level;
+                val = x;
+                next = null;
             }
+        }
 
-            int leftLevel = FindMaxLevel(root.left, level + 1);
-
-            int rightLevel = FindMaxLevel(root.right, level + 1);
-
-            return leftLevel > rightLevel ? leftLevel : rightLevel;
+        public bool HasCycle(ListNode head)
+        {
+            // có thể tham khảo thuật toán Floyd’s Cycle Detection Algorithm
+            if (head == null) return false;
+            List<ListNode> list = new List<ListNode>();
+            list.Add(head);
+            var curNode = head.next;
+            while (curNode != null)
+            {
+                if (list.Contains(curNode))
+                {
+                    return true;
+                }
+                list.Add(curNode);
+                curNode = curNode.next;
+            }
+            return false;
         }
 
     }
