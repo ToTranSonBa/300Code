@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 
 namespace Code
 {
@@ -12,54 +11,32 @@ namespace Code
             Console.ReadLine();
         }
 
-        /**
-         * Your MyQueue object will be instantiated and called as such:
-         * MyQueue obj = new MyQueue();
-         * obj.Push(x);
-         * int param_2 = obj.Pop();
-         * int param_3 = obj.Peek();
-         * bool param_4 = obj.Empty();
-         */
-
-
-        public class MyQueue
+        public bool isBadVersion(int n)
         {
-            private Stack _stack_1;
-            private Stack _stack_2;
-            public MyQueue()
-            {
-                _stack_1 = new Stack();
-                _stack_2 = new Stack();
-            }
-
-            public void Push(int x)
-            {
-                for (int i = 0, n = _stack_1.Count; i < n; i++)
-                {
-                    _stack_2.Push(_stack_1.Pop());
-                }
-                _stack_1.Push(x);
-                for (int i = 0, n = _stack_2.Count; i < n; i++)
-                {
-                    _stack_1.Push(_stack_2.Pop());
-                }
-
-            }
-            public int Pop()
-            {
-                return (int)_stack_1.Pop();
-            }
-
-            public int Peek()
-            {
-                return (int)_stack_1.Peek();
-            }
-
-            public bool Empty()
-            {
-                return _stack_1.Count == 0;
-            }
+            return false;
         }
+
+        public int FirstBadVersion(int n)
+        {
+            int left = 0;
+            int right = n;
+            int bad = 0; ;
+            while (left < right)
+            {
+                int mid = left + (right - left) / 2;
+                if (isBadVersion(mid))
+                {
+                    bad = mid;
+                    right = mid - 1;
+                }
+                else
+                {
+                    left = mid + 1;
+                }
+            }
+            return bad;
+        }
+
 
     }
 }
