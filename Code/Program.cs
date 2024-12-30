@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Code
 {
@@ -10,33 +11,38 @@ namespace Code
 
             Console.ReadLine();
         }
-
-        public bool isBadVersion(int n)
+        // có thể thay thế dictionary thành 1 mảng int[26] lưu số ký tự của 26 ký tự trong bảng chữ cái
+        public bool CanConstruct(string ransomNote, string magazine)
         {
-            return false;
-        }
-
-        public int FirstBadVersion(int n)
-        {
-            int left = 0;
-            int right = n;
-            int bad = 0; ;
-            while (left < right)
+            var container = new Dictionary<char, int>();
+            foreach (char c in magazine)
             {
-                int mid = left + (right - left) / 2;
-                if (isBadVersion(mid))
+                if (!container.ContainsKey(c))
                 {
-                    bad = mid;
-                    right = mid - 1;
+                    container[c] = 1;
                 }
                 else
                 {
-                    left = mid + 1;
+                    container[c]++;
                 }
             }
-            return bad;
+            foreach (char c in ransomNote)
+            {
+                if (!container.ContainsKey(c))
+                {
+                    return false;
+                }
+                else if (container[c] > 1)
+                {
+                    container[c]--;
+                }
+                else
+                {
+                    container.Remove(c);
+                }
+            }
+            return true;
         }
-
 
     }
 }
