@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace Code
 {
@@ -12,36 +11,17 @@ namespace Code
             Console.ReadLine();
         }
         // có thể thay thế dictionary thành 1 mảng int[26] lưu số ký tự của 26 ký tự trong bảng chữ cái
-        public bool CanConstruct(string ransomNote, string magazine)
+        public int ClimbStairs(int n)
         {
-            var container = new Dictionary<char, int>();
-            foreach (char c in magazine)
+            if (n <= 2) return n;
+            int[] arr = new int[n + 1];
+            arr[1] = 1;
+            arr[2] = 2;
+            for (int i = 3; i <= n; i++)
             {
-                if (!container.ContainsKey(c))
-                {
-                    container[c] = 1;
-                }
-                else
-                {
-                    container[c]++;
-                }
+                arr[i] = arr[i - 1] + arr[i - 2];
             }
-            foreach (char c in ransomNote)
-            {
-                if (!container.ContainsKey(c))
-                {
-                    return false;
-                }
-                else if (container[c] > 1)
-                {
-                    container[c]--;
-                }
-                else
-                {
-                    container.Remove(c);
-                }
-            }
-            return true;
+            return arr[n];
         }
 
     }
