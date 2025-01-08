@@ -13,34 +13,36 @@ namespace Code
 
             Console.ReadLine();
         }
-        public int LongestPalindrome(string s)
+        public class ListNode
         {
-            Dictionary<char, int> map = new Dictionary<char, int>();
-            foreach (char c in s)
+            public int val;
+            public ListNode next;
+            public ListNode(int val = 0, ListNode next = null)
             {
-                if (map.ContainsKey(c))
-                {
-                    map[c]++;
-                }
-                else
-                {
-                    map[c] = 1;
-                }
+                this.val = val;
+                this.next = next;
             }
-            if (map.Count == 1) return s.Length;
-            int odds = map.Where(c => c.Value % 2 != 0).Count();
-            int tmp;
-            if (odds <= 1)
-            {
-                tmp = 0;
-            }
-            else
-            {
-                tmp = 1 - odds;
-            }
-            int result = s.Length + tmp;
+        }
 
-            return result;
+        public ListNode ReverseList(ListNode head)
+        {
+            ListNode curNode = head.next;
+            if (curNode == null) return head;
+            ListNode preNode = head;
+            preNode.next = null;
+            ListNode nextNode = curNode.next;
+            curNode.next = preNode;
+
+            while (nextNode != null)
+            {
+                preNode = curNode;
+                curNode = nextNode;
+                nextNode = nextNode.next;
+
+                curNode.next = preNode;
+            }
+
+            return curNode;
         }
 
     }
