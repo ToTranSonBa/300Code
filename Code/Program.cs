@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Xml.Schema;
 
 namespace Code
 {
@@ -10,18 +13,34 @@ namespace Code
 
             Console.ReadLine();
         }
-        // có thể thay thế dictionary thành 1 mảng int[26] lưu số ký tự của 26 ký tự trong bảng chữ cái
-        public int ClimbStairs(int n)
+        public int LongestPalindrome(string s)
         {
-            if (n <= 2) return n;
-            int[] arr = new int[n + 1];
-            arr[1] = 1;
-            arr[2] = 2;
-            for (int i = 3; i <= n; i++)
+            Dictionary<char, int> map = new Dictionary<char, int>();
+            foreach (char c in s)
             {
-                arr[i] = arr[i - 1] + arr[i - 2];
+                if (map.ContainsKey(c))
+                {
+                    map[c]++;
+                }
+                else
+                {
+                    map[c] = 1;
+                }
             }
-            return arr[n];
+            if (map.Count == 1) return s.Length;
+            int odds = map.Where(c => c.Value % 2 != 0).Count();
+            int tmp;
+            if (odds <= 1)
+            {
+                tmp = 0;
+            }
+            else
+            {
+                tmp = 1 - odds;
+            }
+            int result = s.Length + tmp;
+
+            return result;
         }
 
     }
