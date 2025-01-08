@@ -26,23 +26,19 @@ namespace Code
 
         public ListNode ReverseList(ListNode head)
         {
-            ListNode curNode = head.next;
-            if (curNode == null) return head;
-            ListNode preNode = head;
-            preNode.next = null;
-            ListNode nextNode = curNode.next;
-            curNode.next = preNode;
+            ListNode curNode = head;
+            ListNode preNode = null;
+            ListNode nextNode = null;
 
-            while (nextNode != null)
+            while (curNode != null)
             {
+                nextNode = curNode.next;
+                curNode.next = preNode;
                 preNode = curNode;
                 curNode = nextNode;
-                nextNode = nextNode.next;
-
-                curNode.next = preNode;
             }
 
-            return curNode;
+            return preNode;
         }
 
     }
