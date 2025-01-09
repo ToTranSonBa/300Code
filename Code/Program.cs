@@ -13,32 +13,18 @@ namespace Code
 
             Console.ReadLine();
         }
-        public class ListNode
+        public int MajorityElement(int[] nums)
         {
-            public int val;
-            public ListNode next;
-            public ListNode(int val = 0, ListNode next = null)
-            {
-                this.val = val;
-                this.next = next;
+            Dictionary<int, int> map = new Dictionary<int, int>();
+            foreach (int num in nums) {
+                if (!map.ContainsKey(num)) map[num] = 0;
+                else map[num] = 1;
             }
-        }
-
-        public ListNode ReverseList(ListNode head)
-        {
-            ListNode curNode = head;
-            ListNode preNode = null;
-            ListNode nextNode = null;
-
-            while (curNode != null)
-            {
-                nextNode = curNode.next;
-                curNode.next = preNode;
-                preNode = curNode;
-                curNode = nextNode;
+            int length = nums.Length;
+            foreach (var i in map) { 
+                if(i.Value >= length / 2) return i.Key;
             }
-
-            return preNode;
+            return 0;
         }
 
     }
