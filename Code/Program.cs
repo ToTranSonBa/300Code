@@ -10,26 +10,26 @@ namespace Code
 
             Console.ReadLine();
         }
-        public class ListNode
+        public class TreeNode
         {
             public int val;
-            public ListNode next;
-            public ListNode(int val = 0, ListNode next = null)
+            public TreeNode left;
+            public TreeNode right;
+            public TreeNode(int val = 0, TreeNode left = null, TreeNode right = null)
             {
                 this.val = val;
-                this.next = next;
+                this.left = left;
+                this.right = right;
             }
-        }
-        public ListNode MiddleNode(ListNode head)
-        {
-            ListNode nodeOneStep = head;
-            ListNode nodeTwoStep = head;
-            while (true)
+            public int MaxDepth(TreeNode root)
             {
-                if (nodeTwoStep.next == null) return nodeOneStep;
-                if (nodeTwoStep.next.next == null) return nodeOneStep.next;
-                nodeOneStep = nodeOneStep.next;
-                nodeTwoStep = nodeTwoStep.next.next;
+                return GetMaxHeight(root, 1);
+
+            }
+            public int GetMaxHeight(TreeNode root, int height)
+            {
+                if (root == null) return height;
+                return Math.Max(GetMaxHeight(root.left, height + 1), GetMaxHeight(root.right, height + 1));
             }
         }
     }
