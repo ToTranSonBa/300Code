@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Xml.Schema;
 
 namespace Code
 {
@@ -13,22 +10,43 @@ namespace Code
 
             Console.ReadLine();
         }
-        public class Solution
+        public class TreeNode
         {
-            public string AddBinary(string a, string b)
+            public int val;
+            public TreeNode left;
+            public TreeNode right;
+            public TreeNode(int val = 0, TreeNode left = null, TreeNode right = null)
             {
-                var sum = new List<int>();
-                for (int i = a.Length - 1, j = b.Length - 1, carry = 0; i >= 0 || j >= 0 || carry > 0;)
-                {
-                    var firstDigit = i >= 0 ? a[i--] - '0' : 0;
-                    var secondDigit = j >= 0 ? b[j--] - '0' : 0;
-                    var sumDigit = firstDigit + secondDigit + carry;
-                    carry = sumDigit / 2;
-                    sum.Add(sumDigit % 2);
-                }
-                sum.Reverse();
-                return String.Concat(sum);
+                this.val = val;
+                this.left = left;
+                this.right = right;
             }
+        }
+
+        public class Diameter
+        {
+            public int height;
+            public int diameter;
+        }
+        public int DiameterOfBinaryTree(TreeNode root)
+        {
+            return Reslove(root, 0).diameter;
+        }
+
+        public Diameter Reslove(TreeNode root, int height)
+        {
+            if (root == null)
+                return new Diameter() { diameter = 0, height = height };
+
+            var left = Reslove(root.left, height + 1);
+
+            var right = Reslove(root.right, height + 1);
+
+            int returnHeight = Math.Max(left.height, right.height);
+            int newDiameter = Math.Max(left.diameter, right.diameter);
+            int returnDiameter = Math.Max(left.height + right.height - 2 * (height + 1), newDiameter);
+            return new Diameter() { height = returnHeight, diameter = returnDiameter };
+
         }
 
     }
