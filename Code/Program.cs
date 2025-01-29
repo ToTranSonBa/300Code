@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace Code
 {
@@ -13,17 +12,35 @@ namespace Code
         }
         public class Solution
         {
-            public bool ContainsDuplicate(int[] nums)
+            public int CalcScale(char c, char a1, char a2)
             {
-                Dictionary<int, int> map = new Dictionary<int, int>();
-                foreach (int i in nums)
+                return (c == a1 || c == a2) ? -1 : 1;
+            }
+            public int RomanToInt(string s)
+            {
+                int result = 0;
+                for (int i = 0; i < s.Length; i++)
                 {
-                    if (map.ContainsKey(i))
-                        return true;
-                    else
-                        map[i] = 1;
+                    char nextChar = (i + 1) < s.Length ? s[i + 1] : '0';
+                    switch (s[i])
+                    {
+                        case 'I':
+                            result += 1 * CalcScale(nextChar, 'V', 'X'); break;
+                        case 'V':
+                            result += 5; break;
+                        case 'X':
+                            result += 10 * CalcScale(nextChar, 'L', 'C'); break;
+                        case 'L':
+                            result += 50; break;
+                        case 'C':
+                            result += 100 * CalcScale(nextChar, 'D', 'M'); break;
+                        case 'D':
+                            result += 500; break;
+                        case 'M':
+                            result += 1000; break;
+                    }
                 }
-                return false;
+                return result;
             }
         }
     }
