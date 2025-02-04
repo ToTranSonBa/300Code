@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace Code
 {
@@ -13,35 +12,24 @@ namespace Code
         }
         public class Solution
         {
-            public bool BackspaceCompare(string s, string t)
+            public int[] CountBits(int n)
             {
-                Stack<char> s1 = new Stack<char>();
-                Stack<char> s2 = new Stack<char>();
-                foreach (char c in s)
+                int[] result = new int[n + 1];
+                for (int i = 0; i <= n; i++)
                 {
-                    if (c == '#')
-                    {
-                        if (s1.Count > 0) s1.Pop();
-                    }
-                    else
-                        s1.Push(c);
+                    result[i] = CountBit1(i);
                 }
-                foreach (char c in t)
+                return result;
+            }
+            public int CountBit1(int n)
+            {
+                int bit1 = 0;
+                while (n > 0)
                 {
-                    if (c == '#')
-                    {
-                        if (s2.Count > 0) s2.Pop();
-                    }
-                    else
-                        s2.Push(c);
+                    if (n % 2 == 1) bit1++;
+                    n /= 2;
                 }
-                if (s1.Count != s2.Count) return false;
-
-                while (s1.Count > 0)
-                {
-                    if (s1.Pop() != s2.Pop()) return false;
-                }
-                return true;
+                return bit1;
             }
         }
     }
