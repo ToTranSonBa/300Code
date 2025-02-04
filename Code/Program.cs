@@ -10,30 +10,29 @@ namespace Code
 
             Console.ReadLine();
         }
-        public class TreeNode
-        {
-            public int val;
-            public TreeNode left;
-            public TreeNode right;
-            public TreeNode(int val = 0, TreeNode left = null, TreeNode right = null)
-            {
-                this.val = val;
-                this.left = left;
-                this.right = right;
-            }
-        }
+
         public class Solution
         {
-            public bool IsSameTree(TreeNode p, TreeNode q)
+            public int HammingWeight(int n)
             {
-                if (p == null && q == null)
-                    return true;
-                else if (p != null && q != null && p.val == q.val)
+                int result = 0;
+                while (n > 0)
                 {
-                    return IsSameTree(p.left, q.left) && IsSameTree(p.right, q.right);
+                    if (n % 2 == 1) { result++; }
+                    n /= 2;
                 }
-                else
-                    return false;
+                return result;
+            }
+
+            public int HammingWeight2(int n)
+            {
+                int result = 0;
+                while (n != 0)
+                {
+                    n &= (n - 1);
+                    result++;
+                }
+                return result;
             }
         }
     }
