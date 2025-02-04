@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Text;
 
 namespace Code
 {
@@ -14,25 +13,17 @@ namespace Code
 
         public class Solution
         {
-            public string LongestCommonPrefix(string[] strs)
+            public int SingleNumber(int[] nums)
             {
-                StringBuilder result = new StringBuilder();
-                if (strs == null || strs.Length == 0) return "";
-                Array.Sort(strs);
-                string first = strs[0];
-                string last = strs[strs.Length - 1];
-                for (int i = 0; i < first.Length; i++)
+                int result = nums[0];
+                if (nums.Length == 1)
+                    return nums[0];
+
+                for (int i = 1; i < nums.Length; i++)
                 {
-                    if (first[i] == last[i])
-                    {
-                        result.Append(first[i]);
-                    }
-                    else
-                    {
-                        break;
-                    }
+                    result = result ^ nums[i];
                 }
-                return result.ToString();
+                return result;
             }
         }
     }
