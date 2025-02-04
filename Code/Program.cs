@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Code
 {
@@ -12,35 +13,35 @@ namespace Code
         }
         public class Solution
         {
-            public int CalcScale(char c, char a1, char a2)
+            public bool BackspaceCompare(string s, string t)
             {
-                return (c == a1 || c == a2) ? -1 : 1;
-            }
-            public int RomanToInt(string s)
-            {
-                int result = 0;
-                for (int i = 0; i < s.Length; i++)
+                Stack<char> s1 = new Stack<char>();
+                Stack<char> s2 = new Stack<char>();
+                foreach (char c in s)
                 {
-                    char nextChar = (i + 1) < s.Length ? s[i + 1] : '0';
-                    switch (s[i])
+                    if (c == '#')
                     {
-                        case 'I':
-                            result += 1 * CalcScale(nextChar, 'V', 'X'); break;
-                        case 'V':
-                            result += 5; break;
-                        case 'X':
-                            result += 10 * CalcScale(nextChar, 'L', 'C'); break;
-                        case 'L':
-                            result += 50; break;
-                        case 'C':
-                            result += 100 * CalcScale(nextChar, 'D', 'M'); break;
-                        case 'D':
-                            result += 500; break;
-                        case 'M':
-                            result += 1000; break;
+                        if (s1.Count > 0) s1.Pop();
                     }
+                    else
+                        s1.Push(c);
                 }
-                return result;
+                foreach (char c in t)
+                {
+                    if (c == '#')
+                    {
+                        if (s2.Count > 0) s2.Pop();
+                    }
+                    else
+                        s2.Push(c);
+                }
+                if (s1.Count != s2.Count) return false;
+
+                while (s1.Count > 0)
+                {
+                    if (s1.Pop() != s2.Pop()) return false;
+                }
+                return true;
             }
         }
     }
