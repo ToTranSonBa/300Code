@@ -10,26 +10,30 @@ namespace Code
 
             Console.ReadLine();
         }
+        public class TreeNode
+        {
+            public int val;
+            public TreeNode left;
+            public TreeNode right;
+            public TreeNode(int val = 0, TreeNode left = null, TreeNode right = null)
+            {
+                this.val = val;
+                this.left = left;
+                this.right = right;
+            }
+        }
         public class Solution
         {
-            public int[] CountBits(int n)
+            public bool IsSameTree(TreeNode p, TreeNode q)
             {
-                int[] result = new int[n + 1];
-                for (int i = 0; i <= n; i++)
+                if (p == null && q == null)
+                    return true;
+                else if (p != null && q != null && p.val == q.val)
                 {
-                    result[i] = CountBit1(i);
+                    return IsSameTree(p.left, q.left) && IsSameTree(p.right, q.right);
                 }
-                return result;
-            }
-            public int CountBit1(int n)
-            {
-                int bit1 = 0;
-                while (n > 0)
-                {
-                    if (n % 2 == 1) bit1++;
-                    n /= 2;
-                }
-                return bit1;
+                else
+                    return false;
             }
         }
     }
