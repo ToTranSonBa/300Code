@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text;
 
 namespace Code
 {
@@ -13,26 +14,25 @@ namespace Code
 
         public class Solution
         {
-            public int HammingWeight(int n)
+            public string LongestCommonPrefix(string[] strs)
             {
-                int result = 0;
-                while (n > 0)
+                StringBuilder result = new StringBuilder();
+                if (strs == null || strs.Length == 0) return "";
+                Array.Sort(strs);
+                string first = strs[0];
+                string last = strs[strs.Length - 1];
+                for (int i = 0; i < first.Length; i++)
                 {
-                    if (n % 2 == 1) { result++; }
-                    n /= 2;
+                    if (first[i] == last[i])
+                    {
+                        result.Append(first[i]);
+                    }
+                    else
+                    {
+                        break;
+                    }
                 }
-                return result;
-            }
-
-            public int HammingWeight2(int n)
-            {
-                int result = 0;
-                while (n != 0)
-                {
-                    n &= (n - 1);
-                    result++;
-                }
-                return result;
+                return result.ToString();
             }
         }
     }
