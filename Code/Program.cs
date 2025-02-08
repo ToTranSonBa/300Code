@@ -22,28 +22,43 @@ namespace Code
         //    }
         //}
 
-        //  Given an integer array nums, move all 0's to the end of it while maintaining the relative order of the non-zero elements.
-        //  Note that you must do this in-place without making a copy of the array.
+        public class TreeNode
+        {
+            public int val;
+            public TreeNode left;
+            public TreeNode right;
+            public TreeNode(int val = 0, TreeNode left = null, TreeNode right = null)
+            {
+                this.val = val;
+                this.left = left;
+                this.right = right;
+            }
+        }
+
+        //  Given the root of a binary tree, check whether it is a mirror of itself (i.e., symmetric around its center).
+
         public class Solution
         {
-            public void MoveZeroes(int[] nums)
+            public bool IsSymmetric(TreeNode root)
             {
-                int zeroCount = 0;
-                for (int i = 0; i < nums.Length; i++)
+                return IsSymmetric(root.left, root.right);
+            }
+
+            public bool IsSymmetric(TreeNode left, TreeNode right)
+            {
+                if (left == null && right == null)
                 {
-                    if (nums[i] == 0)
-                    {
-                        zeroCount++;
-                    }
-                    else
-                    {
-                        nums[i - zeroCount] = nums[i];
-                    }
+                    return true;
                 }
-                for (int i = nums.Length - zeroCount; i < nums.Length; i++)
+                else if (left == null || right == null)
                 {
-                    nums[i] = 0;
+                    return false;
                 }
+                else if (left.val != right.val)
+                {
+                    return false;
+                }
+                return IsSymmetric(left.right, right.left) && IsSymmetric(left.left, right.right);
             }
         }
     }
