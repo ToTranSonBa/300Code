@@ -11,60 +11,39 @@ namespace Code
             Console.ReadLine();
         }
 
-        public class ListNode
-        {
-            public int val;
-            public ListNode next;
-            public ListNode(int val = 0, ListNode next = null)
-            {
-                this.val = val;
-                this.next = next;
-            }
-        }
+        //public class ListNode
+        //{
+        //    public int val;
+        //    public ListNode next;
+        //    public ListNode(int val = 0, ListNode next = null)
+        //    {
+        //        this.val = val;
+        //        this.next = next;
+        //    }
+        //}
 
+        //  Given an integer array nums, move all 0's to the end of it while maintaining the relative order of the non-zero elements.
+        //  Note that you must do this in-place without making a copy of the array.
         public class Solution
         {
-            public bool IsPalindrome(ListNode head)
+            public void MoveZeroes(int[] nums)
             {
-                if (head == null && head.next == null)
+                int zeroCount = 0;
+                for (int i = 0; i < nums.Length; i++)
                 {
-                    return true;
-                }
-
-                ListNode oneStep = head;
-                ListNode twoStep = head;
-                while (twoStep != null && twoStep.next != null)
-                {
-                    oneStep = oneStep.next;
-                    twoStep = twoStep.next.next;
-                }
-
-                ListNode reverseList = ReverseLinkedList(oneStep);
-
-                while (reverseList != null && head != null)
-                {
-                    if (head.val != reverseList.val)
+                    if (nums[i] == 0)
                     {
-                        return false;
+                        zeroCount++;
                     }
-                    head = head.next;
-                    reverseList = reverseList.next;
+                    else
+                    {
+                        nums[i - zeroCount] = nums[i];
+                    }
                 }
-                return true;
-            }
-
-            public ListNode ReverseLinkedList(ListNode head)
-            {
-                ListNode prev = null;
-                ListNode current = head;
-                while (current != null)
+                for (int i = nums.Length - zeroCount; i < nums.Length; i++)
                 {
-                    ListNode next = current.next;
-                    current.next = prev;
-                    prev = current;
-                    current = next;
+                    nums[i] = 0;
                 }
-                return prev;
             }
         }
     }
