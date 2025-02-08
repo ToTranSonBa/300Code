@@ -11,19 +11,60 @@ namespace Code
             Console.ReadLine();
         }
 
+        public class ListNode
+        {
+            public int val;
+            public ListNode next;
+            public ListNode(int val = 0, ListNode next = null)
+            {
+                this.val = val;
+                this.next = next;
+            }
+        }
+
         public class Solution
         {
-            public int SingleNumber(int[] nums)
+            public bool IsPalindrome(ListNode head)
             {
-                int result = nums[0];
-                if (nums.Length == 1)
-                    return nums[0];
-
-                for (int i = 1; i < nums.Length; i++)
+                if (head == null && head.next == null)
                 {
-                    result = result ^ nums[i];
+                    return true;
                 }
-                return result;
+
+                ListNode oneStep = head;
+                ListNode twoStep = head;
+                while (twoStep != null && twoStep.next != null)
+                {
+                    oneStep = oneStep.next;
+                    twoStep = twoStep.next.next;
+                }
+
+                ListNode reverseList = ReverseLinkedList(oneStep);
+
+                while (reverseList != null && head != null)
+                {
+                    if (head.val != reverseList.val)
+                    {
+                        return false;
+                    }
+                    head = head.next;
+                    reverseList = reverseList.next;
+                }
+                return true;
+            }
+
+            public ListNode ReverseLinkedList(ListNode head)
+            {
+                ListNode prev = null;
+                ListNode current = head;
+                while (current != null)
+                {
+                    ListNode next = current.next;
+                    current.next = prev;
+                    prev = current;
+                    current = next;
+                }
+                return prev;
             }
         }
     }
