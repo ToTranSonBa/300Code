@@ -7,6 +7,7 @@ namespace Code
         static void Main(string[] args)
         {
 
+            uint n = 00000010100101000001111010011100;
 
             Console.ReadLine();
         }
@@ -35,26 +36,20 @@ namespace Code
             }
         }
 
-        //  Given an integer array nums where the elements are sorted in ascending order, convert it to a  height-balanced binary search tree.
+        //  Reverse bits of a given 32 bits unsigned integer.
 
         public class Solution
         {
-            public TreeNode SortedArrayToBST(int[] nums)
+            public uint reverseBits(uint n)
             {
-                return SortedArrayToBST(nums, 0, nums.Length - 1);
-            }
-
-            public TreeNode SortedArrayToBST(int[] nums, int left, int right)
-            {
-                if (left > right)
+                uint result = 0;
+                for (int i = 0; i < 32; i++)
                 {
-                    return null;
+                    result <<= 1;
+                    result += n & 1;
+                    n >>= 1;
                 }
-                int mid = left + (right - left) / 2;
-                TreeNode node = new TreeNode(nums[mid]);
-                node.left = SortedArrayToBST(nums, left, mid - 1);
-                node.right = SortedArrayToBST(nums, mid + 1, right);
-                return node;
+                return result;
             }
         }
     }
