@@ -35,25 +35,26 @@ namespace Code
             }
         }
 
-        //  An integer is a palindrome when it reads the same forward and backward. and false otherwise.
+        //  Given an integer array nums where the elements are sorted in ascending order, convert it to a  height-balanced binary search tree.
 
         public class Solution
         {
-            public bool IsPalindrome(int x)
+            public TreeNode SortedArrayToBST(int[] nums)
             {
-                string s = x.ToString();
-                int i = 0;
-                int j = s.Length - 1;
-                while (i < j)
+                return SortedArrayToBST(nums, 0, nums.Length - 1);
+            }
+
+            public TreeNode SortedArrayToBST(int[] nums, int left, int right)
+            {
+                if (left > right)
                 {
-                    if (s[i] != s[j])
-                    {
-                        return false;
-                    }
-                    i++;
-                    j--;
+                    return null;
                 }
-                return true;
+                int mid = left + (right - left) / 2;
+                TreeNode node = new TreeNode(nums[mid]);
+                node.left = SortedArrayToBST(nums, left, mid - 1);
+                node.right = SortedArrayToBST(nums, mid + 1, right);
+                return node;
             }
         }
     }
