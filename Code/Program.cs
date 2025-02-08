@@ -35,29 +35,25 @@ namespace Code
             }
         }
 
-        //  Given an array nums containing n distinct numbers in the range [0, n], return the only number in the range that is missing from the array.
+        //  An integer is a palindrome when it reads the same forward and backward. and false otherwise.
 
         public class Solution
         {
-            public int MissingNumber(int[] nums)
+            public bool IsPalindrome(int x)
             {
-                bool[] num = new bool[nums.Length + 1];
-                for (int i = 0; i <= nums.Length; i++)
+                string s = x.ToString();
+                int i = 0;
+                int j = s.Length - 1;
+                while (i < j)
                 {
-                    if (i == nums.Length)
+                    if (s[i] != s[j])
                     {
-                        break;
+                        return false;
                     }
-                    num[nums[i]] = true;
+                    i++;
+                    j--;
                 }
-                for (int i = 0; i <= num.Length; i++)
-                {
-                    if (!num[i])
-                    {
-                        return i;
-                    }
-                }
-                return -1;
+                return true;
             }
         }
     }
