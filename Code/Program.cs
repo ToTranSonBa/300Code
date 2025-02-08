@@ -35,30 +35,29 @@ namespace Code
             }
         }
 
-        //  Given the root of a binary tree, check whether it is a mirror of itself (i.e., symmetric around its center).
+        //  Given an array nums containing n distinct numbers in the range [0, n], return the only number in the range that is missing from the array.
 
         public class Solution
         {
-            public bool IsSymmetric(TreeNode root)
+            public int MissingNumber(int[] nums)
             {
-                return IsSymmetric(root.left, root.right);
-            }
-
-            public bool IsSymmetric(TreeNode left, TreeNode right)
-            {
-                if (left == null && right == null)
+                bool[] num = new bool[nums.Length + 1];
+                for (int i = 0; i <= nums.Length; i++)
                 {
-                    return true;
+                    if (i == nums.Length)
+                    {
+                        break;
+                    }
+                    num[nums[i]] = true;
                 }
-                else if (left == null || right == null)
+                for (int i = 0; i <= num.Length; i++)
                 {
-                    return false;
+                    if (!num[i])
+                    {
+                        return i;
+                    }
                 }
-                else if (left.val != right.val)
-                {
-                    return false;
-                }
-                return IsSymmetric(left.right, right.left) && IsSymmetric(left.left, right.right);
+                return -1;
             }
         }
     }
