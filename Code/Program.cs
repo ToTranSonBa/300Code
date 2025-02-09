@@ -7,7 +7,6 @@ namespace Code
         static void Main(string[] args)
         {
 
-            uint n = 00000010100101000001111010011100;
 
             Console.ReadLine();
         }
@@ -40,16 +39,39 @@ namespace Code
 
         public class Solution
         {
-            public uint reverseBits(uint n)
+            private bool IsSameTree(TreeNode p, TreeNode q)
             {
-                uint result = 0;
-                for (int i = 0; i < 32; i++)
+                if (p == null && q == null)
                 {
-                    result <<= 1;
-                    result += n & 1;
-                    n >>= 1;
+                    return true;
                 }
-                return result;
+                if (p == null || q == null)
+                {
+                    return false;
+                }
+                if (p.val != q.val)
+                {
+                    return false;
+                }
+                return IsSameTree(p.left, q.left) && IsSameTree(p.right, q.right);
+            }
+
+            private bool Helper(TreeNode p, TreeNode q)
+            {
+                if (p == null)
+                {
+                    return false;
+                }
+                if (IsSameTree(p, q))
+                {
+                    return true;
+                }
+                return Helper(p.left, q) || Helper(p.right, q);
+            }
+
+            public bool IsSubtree(TreeNode root, TreeNode subRoot)
+            {
+                return Helper(root, subRoot);
             }
         }
     }
