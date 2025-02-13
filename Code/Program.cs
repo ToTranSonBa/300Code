@@ -35,43 +35,70 @@ namespace Code
             }
         }
 
-        //  Reverse bits of a given 32 bits unsigned integer.
+        //  Given an integer array nums sorted in non-decreasing order, return an array of the squares of each number sorted in non-decreasing order.
 
         public class Solution
         {
-            private bool IsSameTree(TreeNode p, TreeNode q)
+            public int[] SortedSquares(int[] nums)
             {
-                if (p == null && q == null)
+                int length = nums.Length;
+                if (nums[0] > 0)
                 {
-                    return true;
+                    for (int k = 0; k < length; k++)
+                    {
+                        nums[k] = nums[k] * nums[k];
+                    }
+                    return nums;
                 }
-                if (p == null || q == null)
-                {
-                    return false;
-                }
-                if (p.val != q.val)
-                {
-                    return false;
-                }
-                return IsSameTree(p.left, q.left) && IsSameTree(p.right, q.right);
-            }
 
-            private bool Helper(TreeNode p, TreeNode q)
-            {
-                if (p == null)
+                if (nums[length - 1] < 0)
                 {
-                    return false;
+                    int[] result1 = new int[length];
+                    for (int k = length - 1; k >= 0; k--)
+                    {
+                        result1[length - 1 - k] = nums[k] * nums[k];
+                    }
+                    return result1;
                 }
-                if (IsSameTree(p, q))
-                {
-                    return true;
-                }
-                return Helper(p.left, q) || Helper(p.right, q);
-            }
 
-            public bool IsSubtree(TreeNode root, TreeNode subRoot)
-            {
-                return Helper(root, subRoot);
+                int i = 0;
+                while (nums[i] < 0)
+                {
+                    i++;
+                }
+
+                int j = i - 1;
+                int[] result = new int[length];
+                int index = 0;
+                while (j >= 0 || i < length)
+                {
+                    if (j < 0)
+                    {
+                        result[index] = nums[i] * nums[i];
+                        i++;
+                        index++;
+                        continue;
+                    }
+                    if (i >= length)
+                    {
+                        result[index] = nums[j] * nums[j];
+                        j--;
+                        index++;
+                        continue;
+                    }
+                    if (nums[j] * nums[j] < nums[i] * nums[i])
+                    {
+                        result[index] = nums[j] * nums[j];
+                        j--;
+                    }
+                    else
+                    {
+                        result[index] = nums[i] * nums[i];
+                        i++;
+                    }
+                    index++;
+                }
+                return result;
             }
         }
     }
