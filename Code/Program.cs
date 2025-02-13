@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Code
 {
@@ -35,70 +36,65 @@ namespace Code
             }
         }
 
-        //  Given an integer array nums sorted in non-decreasing order, return an array of the squares of each number sorted in non-decreasing order.
+        //  Insert newInterval
 
         public class Solution
         {
-            public int[] SortedSquares(int[] nums)
+            public int[][] Insert(int[][] intervals, int[] newInterval)
             {
-                int length = nums.Length;
-                if (nums[0] > 0)
+                if (intervals.Length == 0)
                 {
-                    for (int k = 0; k < length; k++)
-                    {
-                        nums[k] = nums[k] * nums[k];
-                    }
-                    return nums;
+                    return new int[][] { newInterval };
                 }
-
-                if (nums[length - 1] < 0)
-                {
-                    int[] result1 = new int[length];
-                    for (int k = length - 1; k >= 0; k--)
-                    {
-                        result1[length - 1 - k] = nums[k] * nums[k];
-                    }
-                    return result1;
-                }
-
+                List<int[]> result = new List<int[]>();
                 int i = 0;
-                while (nums[i] < 0)
+                int[] mergedInterval = new int[2];
+                mergedInterval[0] = newInterval[0];
+                while (i < intervals.Length)
                 {
-                    i++;
-                }
-
-                int j = i - 1;
-                int[] result = new int[length];
-                int index = 0;
-                while (j >= 0 || i < length)
-                {
-                    if (j < 0)
+                    if (newInterval[0] > intervals[i][1])
                     {
-                        result[index] = nums[i] * nums[i];
+                        result.Add(intervals[i]);
                         i++;
-                        index++;
                         continue;
                     }
-                    if (i >= length)
+                    if (newInterval[0] > intervals[i][0])
                     {
-                        result[index] = nums[j] * nums[j];
-                        j--;
-                        index++;
-                        continue;
-                    }
-                    if (nums[j] * nums[j] < nums[i] * nums[i])
-                    {
-                        result[index] = nums[j] * nums[j];
-                        j--;
+                        mergedInterval[0] = intervals[i][0];
+                        break;
                     }
                     else
                     {
-                        result[index] = nums[i] * nums[i];
+                        mergedInterval[0] = newInterval[0];
+                        break;
+                    }
+                }
+                mergedInterval[1] = newInterval[1];
+                while (i < intervals.Length)
+                {
+                    if (intervals[i][0] > newInterval[1])
+                    {
+                        mergedInterval[1] = newInterval[1];
+                        break;
+                    }
+                    if (intervals[i][1] > newInterval[1])
+                    {
+                        mergedInterval[1] = intervals[i][1];
+                        i++;
+                        break;
+                    }
+                    else
+                    {
                         i++;
                     }
-                    index++;
                 }
-                return result;
+                result.Add(mergedInterval);
+                while (i < intervals.Length)
+                {
+                    result.Add(intervals[i]);
+                    i++;
+                }
+                return result.ToArray();
             }
         }
     }
