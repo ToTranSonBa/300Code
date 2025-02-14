@@ -37,65 +37,68 @@ namespace Code
         }
 
         //  Insert newInterval
-
         public class Solution
         {
-            public int[][] Insert(int[][] intervals, int[] newInterval)
+            public int[][] UpdateMatrix(int[][] mat)
             {
-                if (intervals.Length == 0)
+                int m = mat.Length;
+                int n = mat[0].Length;
+                int[][] result = new int[m][];
+                for (int i = 0; i < m; i++)
                 {
-                    return new int[][] { newInterval };
-                }
-                List<int[]> result = new List<int[]>();
-                int i = 0;
-                int[] mergedInterval = new int[2];
-                mergedInterval[0] = newInterval[0];
-                while (i < intervals.Length)
-                {
-                    if (newInterval[0] > intervals[i][1])
+                    result[i] = new int[n];
+                    for (int j = 0; j < n; j++)
                     {
-                        result.Add(intervals[i]);
-                        i++;
-                        continue;
-                    }
-                    if (newInterval[0] > intervals[i][0])
-                    {
-                        mergedInterval[0] = intervals[i][0];
-                        break;
-                    }
-                    else
-                    {
-                        mergedInterval[0] = newInterval[0];
-                        break;
+                        result[i][j] = int.MaxValue - 100000; // Sử dụng giá trị lớn để tránh tràn số nguyên
                     }
                 }
-                mergedInterval[1] = newInterval[1];
-                while (i < intervals.Length)
+
+                Queue<(int, int)> queue = new Queue<(int, int)>();
+
+                // Thêm tất cả các ô có giá trị 0 vào hàng đợi và đặt khoảng cách của chúng là 0
+                for (int i = 0; i < m; i++)
                 {
-                    if (intervals[i][0] > newInterval[1])
+                    for (int j = 0; j < n; j++)
                     {
-                        mergedInterval[1] = newInterval[1];
-                        break;
-                    }
-                    if (intervals[i][1] > newInterval[1])
-                    {
-                        mergedInterval[1] = intervals[i][1];
-                        i++;
-                        break;
-                    }
-                    else
-                    {
-                        i++;
+                        if (mat[i][j] == 0)
+                        {
+                            queue.Enqueue((i, j));
+                            result[i][j] = 0;
+                        }
                     }
                 }
-                result.Add(mergedInterval);
-                while (i < intervals.Length)
+
+                // Các hướng di chuyển: lên, xuống, trái, phải
+                int[][] directions = new int[][]
                 {
-                    result.Add(intervals[i]);
-                    i++;
+            new int[] { -1, 0 },
+            new int[] { 1, 0 },
+            new int[] { 0, -1 },
+            new int[] { 0, 1 }
+                };
+
+                // BFS
+                while (queue.Count > 0)
+                {
+                    var (x, y) = queue.Dequeue();
+                    foreach (var dir in directions)
+                    {
+                        int newX = x + dir[0];
+                        int newY = y + dir[1];
+                        if (newX >= 0 && newX < m && newY >= 0 && newY < n)
+                        {
+                            if (result[newX][newY] > result[x][y] + 1)
+                            {
+                                result[newX][newY] = result[x][y] + 1;
+                                queue.Enqueue((newX, newY));
+                            }
+                        }
+                    }
                 }
-                return result.ToArray();
+
+                return result;
             }
         }
+
     }
 }
