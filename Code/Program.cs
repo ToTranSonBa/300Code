@@ -7,9 +7,9 @@ namespace Code
         static void Main(string[] args)
         {
             var newSolution = new Solution();
-            string s = "babad";
+            string s = "PAYPALISHIRING";
             var nums2 = new int[] { 1 };
-            var result = newSolution.LongestPalindrome(s);
+            var result = newSolution.Convert(s, 3);
             Console.WriteLine(result);
 
         }
@@ -17,38 +17,54 @@ namespace Code
         //  Insert newInterval
         public class Solution
         {
-            public string LongestPalindrome(string s)
+            public string Convert(string s, int numRows)
             {
                 string result = "";
-                int maxLength = 0;
-                string oddstring = "";
-                string evenstring = "";
-                for (int i = 0; i < s.Length; i++)
+                if (numRows == 1)
+                    return s;
+                if (numRows < 1)
+                    return "";
+                for (int i = 0; i < numRows; i++)
                 {
-                    oddstring = ExtendAroundCenter(s, i, i);
-                    evenstring = ExtendAroundCenter(s, i, i + 1);
-                    if (oddstring.Length > maxLength)
+                    int column = 0;
+                    while (true)
                     {
-                        maxLength = oddstring.Length;
-                        result = oddstring;
-                    }
-                    if (evenstring.Length > maxLength)
-                    {
-                        maxLength = evenstring.Length;
-                        result = evenstring;
+                        if (i == 0 || i == numRows - 1)
+                        {
+                            int index = i + column * (numRows - 1) * 2;
+                            if (index < s.Length)
+                            {
+                                result += s[index];
+                            }
+                            else
+                            {
+                                break;
+                            }
+                        }
+                        else
+                        {
+                            int index1 = i + 2 * column * (numRows - 1);
+                            if (index1 < s.Length)
+                            {
+                                result += s[index1];
+                            }
+                            else
+                            {
+                                break;
+                            }
+                            int index2 = 2 * (column + 1) * (numRows - 1) - i;
+                            if (index2 < s.Length)
+                            {
+                                result += s[index2];
+                            }
+                        }
+                        if (column > s.Length / (2 * (numRows - 1)) + 1)
+                            break;
+
+                        column++;
                     }
                 }
                 return result;
-            }
-
-            public string ExtendAroundCenter(string s, int left, int right)
-            {
-                while (left >= 0 && right < s.Length && s[left] == s[right])
-                {
-                    left--;
-                    right++;
-                }
-                return s.Substring(left + 1, right - left - 1);
             }
 
         }
