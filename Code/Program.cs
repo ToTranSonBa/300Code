@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Code
 {
@@ -16,59 +17,40 @@ namespace Code
         //  Insert newInterval
         public class Solution
         {
-            public int MyAtoi(string s)
+            public string s;
+            public string p;
+            public Dictionary<(int, int), bool> memo = new Dictionary<(int, int), bool>();
+            public bool IsMatch(string s, string p)
             {
-                int sign = 0;
-                string integer = "";
-                s = s.Trim();
-                for (int i = 0; i < s.Length; i++)
+                this.s = s;
+                this.p = p;
+                memo = new Dictionary<(int, int), bool>();
+
+                return Dp(0, 0);
+            }
+
+            public bool Dp(int i, int j)
+            {
+                if (memo.ContainsKey((i, j)))
                 {
-
-                    if (s[i] == '+' && integer.Length == 0 && sign == 0)
-                    {
-                        sign = 1;
-                    }
-                    else if (s[i] == '-' && integer.Length == 0 && sign == 0)
-                    {
-                        sign = -1;
-                    }
-                    else if (integer.Length == 0 && s[i] == '0' && sign != 0)
-                    {
-                        continue;
-                    }
-                    else if (s[i] <= '9' && s[i] >= '0')
-                    {
-                        integer += s[i];
-                    }
-                    else
-                    {
-                        break;
-                    }
+                    return memo[(i, j)];
                 }
-                if (integer.Length == 0)
-                    return 0;
-                long result = 0;
-                if (sign == 0)
-                    sign = 1;
-                Console.WriteLine($"sign: {sign}, integer: {integer}");
-
-                bool isInt = long.TryParse(integer, out result);
-
-                if (!isInt)
+                if (j == p.Length)
                 {
-                    if (sign == 1)
-                        return int.MaxValue;
-                    else
-                        return int.MinValue;
+                    return i == s.Length;
                 }
-
-                if (sign * result > int.MaxValue)
-                    return int.MaxValue;
-                else if (sign * result < int.MinValue)
-                    return int.MinValue;
+                bool firstMatch = (i < s.Length && (s[i] == p[j] || p[j] == '.'));
+                bool result;
+                if (j + 1 < p.Length && p[j + 1] == '*')
+                {
+                    result = (Dp(i, j + 2) || (firstMatch && Dp(i + 1, j)));
+                }
                 else
-                    return (int)(sign * result);
-
+                {
+                    result = firstMatch && Dp(i + 1, j + 1);
+                }
+                memo[(i, j)] = result;
+                return result;
             }
 
         }
