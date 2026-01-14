@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Code
@@ -9,47 +10,42 @@ namespace Code
         {
             var newSolution = new Solution();
             int[] nums = new int[] { -100, -98, -2, -1 };
-            var result = newSolution.ThreeSumClosest(nums, -101);
-            Console.WriteLine(result);
+            var result = newSolution.LetterCombinations("23");
+            Console.WriteLine(result.ToArray());
 
         }
 
         //  Insert newInterval
         public class Solution
         {
-            public int ThreeSumClosest(int[] nums, int target)
+            string[] letterCombi = new string[]
+{
+                    "", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"
+            };
+            public IList<string> LetterCombinations(string digits)
             {
-                nums = nums.OrderBy(n => n).ToArray();
-                int closest = nums[0] + nums[1] + nums[2];
-
-                for (int i = 0; i < nums.Length - 2; i++)
-                {
-                    int left = i + 1;
-                    int right = nums.Length - 1;
-                    while (left < right)
-                    {
-                        int sum = nums[i] + nums[left] + nums[right];
-                        if (Math.Abs(target - sum) < Math.Abs(target - closest))
-                        {
-                            closest = sum;
-                        }
-                        if (sum < target)
-                        {
-                            left++;
-                        }
-                        else if (sum > target)
-                        {
-                            right--;
-                        }
-                        else
-                        {
-                            return sum;
-                        }
-                    }
-                }
-                return closest;
+                return Combinations(digits, 0);
             }
 
+            public IList<string> Combinations(string digits, int next)
+            {
+                IList<string> result = new List<string>();
+                if (next == digits.Length)
+                {
+                    result.Add("");
+                    return result;
+                }
+                var nextCombi = Combinations(digits, next + 1);
+                var letters = letterCombi[digits[next] - '0'];
+                foreach (var letter in letters)
+                {
+                    foreach (var combi in nextCombi)
+                    {
+                        result.Add(letter + combi);
+                    }
+                }
+                return result;
+            }
         }
     }
 }
