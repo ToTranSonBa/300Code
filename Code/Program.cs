@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace Code
 {
@@ -17,40 +16,27 @@ namespace Code
         //  Insert newInterval
         public class Solution
         {
-            public string s;
-            public string p;
-            public Dictionary<(int, int), bool> memo = new Dictionary<(int, int), bool>();
-            public bool IsMatch(string s, string p)
+            public int MaxArea(int[] height)
             {
-                this.s = s;
-                this.p = p;
-                memo = new Dictionary<(int, int), bool>();
-
-                return Dp(0, 0);
-            }
-
-            public bool Dp(int i, int j)
-            {
-                if (memo.ContainsKey((i, j)))
+                int maxArea = 0;
+                int left = 0;
+                int right = height.Length - 1;
+                while (left < right)
                 {
-                    return memo[(i, j)];
+                    int currentHeight = Math.Min(height[left], height[right]);
+                    int currentWidth = right - left;
+                    int currentArea = currentHeight * currentWidth;
+                    maxArea = Math.Max(maxArea, currentArea);
+                    if (height[left] < height[right])
+                    {
+                        left++;
+                    }
+                    else
+                    {
+                        right--;
+                    }
                 }
-                if (j == p.Length)
-                {
-                    return i == s.Length;
-                }
-                bool firstMatch = (i < s.Length && (s[i] == p[j] || p[j] == '.'));
-                bool result;
-                if (j + 1 < p.Length && p[j + 1] == '*')
-                {
-                    result = (Dp(i, j + 2) || (firstMatch && Dp(i + 1, j)));
-                }
-                else
-                {
-                    result = firstMatch && Dp(i + 1, j + 1);
-                }
-                memo[(i, j)] = result;
-                return result;
+                return maxArea;
             }
 
         }
