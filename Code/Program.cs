@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 
 namespace Code
 {
@@ -7,8 +8,8 @@ namespace Code
         static void Main(string[] args)
         {
             var newSolution = new Solution();
-            var str = "-91283472332";
-            var result = newSolution.MyAtoi(str);
+            int[] nums = new int[] { -100, -98, -2, -1 };
+            var result = newSolution.ThreeSumClosest(nums, -101);
             Console.WriteLine(result);
 
         }
@@ -16,27 +17,37 @@ namespace Code
         //  Insert newInterval
         public class Solution
         {
-            public int MaxArea(int[] height)
+            public int ThreeSumClosest(int[] nums, int target)
             {
-                int maxArea = 0;
-                int left = 0;
-                int right = height.Length - 1;
-                while (left < right)
+                nums = nums.OrderBy(n => n).ToArray();
+                int closest = nums[0] + nums[1] + nums[2];
+
+                for (int i = 0; i < nums.Length - 2; i++)
                 {
-                    int currentHeight = Math.Min(height[left], height[right]);
-                    int currentWidth = right - left;
-                    int currentArea = currentHeight * currentWidth;
-                    maxArea = Math.Max(maxArea, currentArea);
-                    if (height[left] < height[right])
+                    int left = i + 1;
+                    int right = nums.Length - 1;
+                    while (left < right)
                     {
-                        left++;
-                    }
-                    else
-                    {
-                        right--;
+                        int sum = nums[i] + nums[left] + nums[right];
+                        if (Math.Abs(target - sum) < Math.Abs(target - closest))
+                        {
+                            closest = sum;
+                        }
+                        if (sum < target)
+                        {
+                            left++;
+                        }
+                        else if (sum > target)
+                        {
+                            right--;
+                        }
+                        else
+                        {
+                            return sum;
+                        }
                     }
                 }
-                return maxArea;
+                return closest;
             }
 
         }
