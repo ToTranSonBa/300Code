@@ -35,32 +35,29 @@ namespace Code
         }
         public class Solution
         {
-            public ListNode MergeKLists(ListNode[] lists)
+            public ListNode SwapPairs(ListNode head)
             {
-                if (lists == null || lists.Length == 0) return null;
-                return MergeList(lists, 0, lists.Length - 1, (0 + lists.Length - 1) / 2);
-            }
-            public ListNode MergeList(ListNode[] lists, int left, int right, int mid)
-            {
-                if (left >= right) return lists[left];
-                var leftList = MergeList(lists, left, mid, (left + mid) / 2);
-                var rightList = MergeList(lists, mid + 1, right, (mid + 1 + right) / 2);
-                return MergeTwoLists(leftList, rightList);
-            }
-            public ListNode MergeTwoLists(ListNode l1, ListNode l2)
-            {
-                if (l1 == null) return l2;
-                if (l2 == null) return l1;
-                if (l1.val < l2.val)
+                if (head == null || head.next == null)
                 {
-                    l1.next = MergeTwoLists(l1.next, l2);
-                    return l1;
+                    return head;
                 }
-                else
+                ListNode newHead = head.next;
+                ListNode current = head;
+                ListNode prev = null;
+                while (current != null && current.next != null)
                 {
-                    l2.next = MergeTwoLists(l1, l2.next);
-                    return l2;
+                    ListNode first = current;
+                    ListNode second = current.next;
+                    first.next = second.next;
+                    second.next = first;
+                    if (prev != null)
+                    {
+                        prev.next = second;
+                    }
+                    prev = first;
+                    current = first.next;
                 }
+                return newHead;
             }
         }
     }
