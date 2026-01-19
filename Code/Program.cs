@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace Code
 {
@@ -8,40 +7,59 @@ namespace Code
         static void Main(string[] args)
         {
             var newSolution = new Solution();
-            var result = newSolution.GenerateParenthesis(3);
-            //Console.WriteLine(result.ToArray());
-            foreach (var item in result)
-            {
-                Console.WriteLine(item);
-            }
+            var result = newSolution.MergeKLists(null);
+            Console.WriteLine(result.val);
+
         }
 
+        /**
+         * Definition for singly-linked list.
+         * public class ListNode {
+         *     public int val;
+         *     public ListNode next;
+         *     public ListNode(int val=0, ListNode next=null) {
+         *         this.val = val;
+         *         this.next = next;
+         *     }
+         * }
+         */
+        public class ListNode
+        {
+            public int val;
+            public ListNode next;
+            public ListNode(int val = 0, ListNode next = null)
+            {
+                this.val = val;
+                this.next = next;
+            }
+        }
         public class Solution
         {
-            public IList<string> GenerateParenthesis(int n)
+            public ListNode MergeKLists(ListNode[] lists)
             {
-                if (n <= 0)
-                {
-                    return new List<string>();
-                }
-                var result = new List<string>();
-                GenerateParenthesisHelper(result, "", n, n);
-                return result.ToArray();
+                if (lists == null || lists.Length == 0) return null;
+                return MergeList(lists, 0, lists.Length - 1, (0 + lists.Length - 1) / 2);
             }
-            private void GenerateParenthesisHelper(IList<string> result, string current, int open, int close)
+            public ListNode MergeList(ListNode[] lists, int left, int right, int mid)
             {
-                if (open == 0 && close == 0)
+                if (left >= right) return lists[left];
+                var leftList = MergeList(lists, left, mid, (left + mid) / 2);
+                var rightList = MergeList(lists, mid + 1, right, (mid + 1 + right) / 2);
+                return MergeTwoLists(leftList, rightList);
+            }
+            public ListNode MergeTwoLists(ListNode l1, ListNode l2)
+            {
+                if (l1 == null) return l2;
+                if (l2 == null) return l1;
+                if (l1.val < l2.val)
                 {
-                    result.Add(current);
-                    return;
+                    l1.next = MergeTwoLists(l1.next, l2);
+                    return l1;
                 }
-                if (open > 0)
+                else
                 {
-                    GenerateParenthesisHelper(result, current + "(", open - 1, close);
-                }
-                if (close > open)
-                {
-                    GenerateParenthesisHelper(result, current + ")", open, close - 1);
+                    l2.next = MergeTwoLists(l1, l2.next);
+                    return l2;
                 }
             }
         }
