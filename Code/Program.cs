@@ -35,29 +35,54 @@ namespace Code
         }
         public class Solution
         {
-            public ListNode SwapPairs(ListNode head)
+            public ListNode ReverseKGroup(ListNode head, int k)
             {
-                if (head == null || head.next == null)
-                {
-                    return head;
-                }
-                ListNode newHead = head.next;
-                ListNode current = head;
                 ListNode prev = null;
-                while (current != null && current.next != null)
+                ListNode curr = head;
+                ListNode newTail = head;
+                ListNode headResult = null;
+                while (curr != null)
                 {
-                    ListNode first = current;
-                    ListNode second = current.next;
-                    first.next = second.next;
-                    second.next = first;
-                    if (prev != null)
+                    int i = 0;
+                    while (newTail != null)
                     {
-                        prev.next = second;
+                        newTail = newTail.next;
+                        i++;
+                        if (i == k)
+                            break;
                     }
-                    prev = first;
-                    current = first.next;
+                    if (i == k)
+                    {
+                        var (newHead, newTailReversed) = ReverseListK(curr, k);
+                        if (prev != null)
+                            prev.next = newHead;
+                        prev = newTailReversed;
+                        curr = newTail;
+                        if (headResult == null)
+                            headResult = newHead;
+                    }
+                    else
+                    {
+                        prev.next = curr;
+                        break;
+                    }
                 }
-                return newHead;
+                return headResult;
+            }
+
+            public (ListNode head, ListNode tail) ReverseListK(ListNode head, int k)
+            {
+                ListNode prev = new ListNode();
+                ListNode curr = head;
+                while (k > 0 && curr != null)
+                {
+                    ListNode nextTemp = curr.next;
+                    curr.next = prev;
+                    prev = curr;
+                    curr = nextTemp;
+                    k--;
+                }
+                return (prev, head);
             }
         }
     }
