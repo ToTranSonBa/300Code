@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace Code
 {
@@ -9,10 +8,11 @@ namespace Code
         {
             var newSolution = new Solution();
             string[] words = new string[] { "c", "b", "a", "c", "a", "a", "a", "b", "c" };
-            var result = newSolution.FindSubstring("bcabbcaabbccacacbabccacaababcbb", words);
-            foreach (var word in result)
+            int[] nums = new int[] { 1, 3, 2 };
+            newSolution.NextPermutation(nums);
+            foreach (var word in nums)
                 Console.WriteLine(word);
-            //Console.WriteLine(result);
+            //Console.WriteLine(nums);
 
         }
 
@@ -29,84 +29,50 @@ namespace Code
          */
         public class Solution
         {
-            public IList<int> FindSubstring(string s, string[] words)
+            public void NextPermutation(int[] nums)
             {
-                IList<int> result = new List<int>();
+                int n = nums.Length;
 
-                if (s.Length == 0 || words.Length == 0)
-                    return result;
+                // 1️⃣ Tìm pivot: vị trí i sao cho nums[i] < nums[i+1]
+                int i = n - 2;
+                while (i >= 0 && nums[i] >= nums[i + 1])
+                    i--;
 
-                int wordLength = words[0].Length; // Length of each word in the words array
-                int totalWords = words.Length; // Total number of words in the words array
-                int substringLength = wordLength * totalWords; // Length of the concatenated substring
-
-                if (s.Length < substringLength)
-                    return result;
-
-                Dictionary<string, int> wordCount = new Dictionary<string, int>();
-
-                // Count the occurrences of each word in the words array
-                foreach (string word in words)
+                // Nếu tìm được pivot
+                if (i >= 0)
                 {
-                    if (wordCount.ContainsKey(word))
-                        wordCount[word]++;
-                    else
-                        wordCount[word] = 1;
+                    // 2️⃣ Tìm phần tử nhỏ nhất > nums[i] ở bên phải
+                    int j = n - 1;
+                    while (nums[j] <= nums[i])
+                        j--;
+
+                    // 3️⃣ Swap pivot với phần tử vừa tìm
+                    Swap(nums, i, j);
                 }
 
-                // Sliding window approach
-                for (int i = 0; i < wordLength; i++)
-                {
-                    Dictionary<string, int> currentWordCount = new Dictionary<string, int>(); // Track counts of words in the current window
-                    int wordsFound = 0; // Total number of words found in the current window
-                    int left = i; // Left index of the sliding window
-
-                    // Move the window one word length at a time
-                    for (int j = i; j <= s.Length - wordLength; j += wordLength)
-                    {
-                        string currentWord = s.Substring(j, wordLength);
-
-                        // If the current word is in the wordCount dictionary, update the counts
-                        if (wordCount.ContainsKey(currentWord))
-                        {
-                            if (currentWordCount.ContainsKey(currentWord))
-                                currentWordCount[currentWord]++;
-                            else
-                                currentWordCount[currentWord] = 1;
-
-                            wordsFound++;
-
-                            // Adjust the left index of the window if any word count exceeds the required count
-                            while (currentWordCount[currentWord] > wordCount[currentWord])
-                            {
-                                string leftWord = s.Substring(left, wordLength);
-                                currentWordCount[leftWord]--;
-                                wordsFound--;
-                                left += wordLength;
-                            }
-
-                            // If all words are found, add the left index to the result
-                            if (wordsFound == totalWords)
-                            {
-                                result.Add(left);
-                                string leftWord = s.Substring(left, wordLength);
-                                currentWordCount[leftWord]--;
-                                wordsFound--;
-                                left += wordLength;
-                            }
-                        }
-                        // If the current word is not in the wordCount dictionary, reset the counts and move the left index
-                        else
-                        {
-                            currentWordCount.Clear();
-                            wordsFound = 0;
-                            left = j + wordLength;
-                        }
-                    }
-                }
-
-                return result;
+                // 4️⃣ Reverse phần đuôi để có hoán vị nhỏ nhất
+                Reverse(nums, i + 1, n - 1);
             }
+
+            // Hoán đổi 2 phần tử
+            void Swap(int[] nums, int i, int j)
+            {
+                int tmp = nums[i];
+                nums[i] = nums[j];
+                nums[j] = tmp;
+            }
+
+            // Đảo ngược mảng từ l đến r
+            void Reverse(int[] nums, int l, int r)
+            {
+                while (l < r)
+                {
+                    Swap(nums, l, r);
+                    l++;
+                    r--;
+                }
+            }
+
         }
     }
 }
