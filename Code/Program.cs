@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace Code
 {
@@ -9,8 +8,8 @@ namespace Code
         {
             var newSolution = new Solution();
             string[] words = new string[] { "c", "b", "a", "c", "a", "a", "a", "b", "c" };
-            int[] nums = new int[] { 1, 3, 2 };
-            var result = newSolution.LongestValidParentheses("(()()");
+            int[] nums = new int[] { 4, 5, 6, 7, 8, 1, 2, 3 };
+            var result = newSolution.Search(nums, 8);
             //foreach (var word in nums)
             //    Console.WriteLine(word);
             Console.WriteLine(result);
@@ -30,44 +29,48 @@ namespace Code
          */
         public class Solution
         {
-            public int LongestValidParentheses(string s)
+            public int Search(int[] nums, int target)
             {
-                int maxLen = 0;
+                int left = 0;
+                int right = nums.Length - 1;
 
-                // Stack lưu index
-                Stack<int> stack = new Stack<int>();
-
-                // Mốc trước vị trí bắt đầu hợp lệ
-                // rất quan trọng
-                stack.Push(-1);
-
-                for (int i = 0; i < s.Length; i++)
+                while (left <= right)
                 {
-                    if (s[i] == '(')
-                    {
-                        // Gặp '(' → lưu index
-                        stack.Push(i);
-                    }
-                    else // s[i] == ')'
-                    {
-                        // Pop '(' tương ứng
-                        stack.Pop();
+                    int mid = left + (right - left) / 2;
 
-                        if (stack.Count == 0)
+                    // Tìm thấy luôn
+                    if (nums[mid] == target)
+                        return mid;
+
+                    // NỬA TRÁI ĐANG SORT
+                    if (nums[left] <= nums[mid])
+                    {
+                        // target nằm trong đoạn sorted này?
+                        if (nums[left] <= target && target < nums[mid])
                         {
-                            // Không còn '(' để match
-                            // set mốc mới
-                            stack.Push(i);
+                            right = mid - 1; // bỏ nửa phải
                         }
                         else
                         {
-                            // Độ dài = i - index đỉnh stack
-                            maxLen = Math.Max(maxLen, i - stack.Peek());
+                            left = mid + 1; // bỏ nửa trái
+                        }
+                    }
+                    // NỬA PHẢI ĐANG SORT
+                    else
+                    {
+                        // target nằm trong đoạn sorted này?
+                        if (nums[mid] < target && target <= nums[right])
+                        {
+                            left = mid + 1; // bỏ nửa trái
+                        }
+                        else
+                        {
+                            right = mid - 1; // bỏ nửa phải
                         }
                     }
                 }
 
-                return maxLen;
+                return -1;
             }
 
         }
