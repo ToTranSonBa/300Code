@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Code
 {
@@ -9,10 +10,10 @@ namespace Code
             var newSolution = new Solution();
             string[] words = new string[] { "c", "b", "a", "c", "a", "a", "a", "b", "c" };
             int[] nums = new int[] { 1, 3, 2 };
-            newSolution.NextPermutation(nums);
-            foreach (var word in nums)
-                Console.WriteLine(word);
-            //Console.WriteLine(nums);
+            var result = newSolution.LongestValidParentheses("(()()");
+            //foreach (var word in nums)
+            //    Console.WriteLine(word);
+            Console.WriteLine(result);
 
         }
 
@@ -29,48 +30,44 @@ namespace Code
          */
         public class Solution
         {
-            public void NextPermutation(int[] nums)
+            public int LongestValidParentheses(string s)
             {
-                int n = nums.Length;
+                int maxLen = 0;
 
-                // 1️⃣ Tìm pivot: vị trí i sao cho nums[i] < nums[i+1]
-                int i = n - 2;
-                while (i >= 0 && nums[i] >= nums[i + 1])
-                    i--;
+                // Stack lưu index
+                Stack<int> stack = new Stack<int>();
 
-                // Nếu tìm được pivot
-                if (i >= 0)
+                // Mốc trước vị trí bắt đầu hợp lệ
+                // rất quan trọng
+                stack.Push(-1);
+
+                for (int i = 0; i < s.Length; i++)
                 {
-                    // 2️⃣ Tìm phần tử nhỏ nhất > nums[i] ở bên phải
-                    int j = n - 1;
-                    while (nums[j] <= nums[i])
-                        j--;
+                    if (s[i] == '(')
+                    {
+                        // Gặp '(' → lưu index
+                        stack.Push(i);
+                    }
+                    else // s[i] == ')'
+                    {
+                        // Pop '(' tương ứng
+                        stack.Pop();
 
-                    // 3️⃣ Swap pivot với phần tử vừa tìm
-                    Swap(nums, i, j);
+                        if (stack.Count == 0)
+                        {
+                            // Không còn '(' để match
+                            // set mốc mới
+                            stack.Push(i);
+                        }
+                        else
+                        {
+                            // Độ dài = i - index đỉnh stack
+                            maxLen = Math.Max(maxLen, i - stack.Peek());
+                        }
+                    }
                 }
 
-                // 4️⃣ Reverse phần đuôi để có hoán vị nhỏ nhất
-                Reverse(nums, i + 1, n - 1);
-            }
-
-            // Hoán đổi 2 phần tử
-            void Swap(int[] nums, int i, int j)
-            {
-                int tmp = nums[i];
-                nums[i] = nums[j];
-                nums[j] = tmp;
-            }
-
-            // Đảo ngược mảng từ l đến r
-            void Reverse(int[] nums, int l, int r)
-            {
-                while (l < r)
-                {
-                    Swap(nums, l, r);
-                    l++;
-                    r--;
-                }
+                return maxLen;
             }
 
         }
