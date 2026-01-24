@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 
 namespace Code
 {
@@ -8,11 +9,11 @@ namespace Code
         {
             var newSolution = new Solution();
             string[] words = new string[] { "c", "b", "a", "c", "a", "a", "a", "b", "c" };
-            int[] nums = new int[] { 4, 5, 6, 7, 8, 1, 2, 3 };
-            var result = newSolution.Search(nums, 8);
+            int[] nums = new int[] { 5, 7, 7, 8, 8, 10 };
+            var result = newSolution.SearchRange(nums, 8);
             //foreach (var word in nums)
             //    Console.WriteLine(word);
-            Console.WriteLine(result);
+            Console.WriteLine(result.ToArray());
 
         }
 
@@ -29,50 +30,38 @@ namespace Code
          */
         public class Solution
         {
-            public int Search(int[] nums, int target)
+            public int[] SearchRange(int[] nums, int target)
             {
                 int left = 0;
                 int right = nums.Length - 1;
-
+                int indexOfTaget = -1;
                 while (left <= right)
                 {
-                    int mid = left + (right - left) / 2;
-
-                    // Tìm thấy luôn
-                    if (nums[mid] == target)
-                        return mid;
-
-                    // NỬA TRÁI ĐANG SORT
-                    if (nums[left] <= nums[mid])
+                    int mid = (left + right) / 2;
+                    if (target == nums[mid])
                     {
-                        // target nằm trong đoạn sorted này?
-                        if (nums[left] <= target && target < nums[mid])
-                        {
-                            right = mid - 1; // bỏ nửa phải
-                        }
-                        else
-                        {
-                            left = mid + 1; // bỏ nửa trái
-                        }
+                        indexOfTaget = mid;
+                        break;
                     }
-                    // NỬA PHẢI ĐANG SORT
+                    if (nums[mid] < target)
+                    {
+                        left = mid + 1;
+                    }
                     else
                     {
-                        // target nằm trong đoạn sorted này?
-                        if (nums[mid] < target && target <= nums[right])
-                        {
-                            left = mid + 1; // bỏ nửa trái
-                        }
-                        else
-                        {
-                            right = mid - 1; // bỏ nửa phải
-                        }
+                        right = mid - 1;
                     }
                 }
+                if (indexOfTaget < 0)
+                    return new int[] { -1, -1 };
 
-                return -1;
+                left = indexOfTaget;
+                while (left > 0 && nums[left - 1] == nums[left]) left--;
+                right = indexOfTaget;
+                while (right < nums.Length - 1 && nums[right] == nums[right + 1]) right++;
+                return new int[] { left, right };
+
             }
-
         }
     }
 }
