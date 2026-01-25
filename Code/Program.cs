@@ -32,17 +32,22 @@ namespace Code
             public string CountAndSay(int n)
             {
                 if (n == 1) return "1";
-                string s = CountAndSay(n - 1);
-                string newStr = "";
-
-                while (s.Length > 0)
+                string s = "1";
+                int i = 2;
+                while (i <= n)
                 {
-                    int j = 1;
-                    while (j < s.Length && s[0] == s[j]) { j++; }
-                    newStr = string.Concat(newStr, j, s[0]);
-                    s = s.Remove(0, j);
+                    string newStr = "";
+                    while (s.Length > 0)
+                    {
+                        int j = 1;
+                        while (j < s.Length && s[0] == s[j]) { j++; }
+                        newStr = string.Concat(newStr, j, s[0]);
+                        s = s.Remove(0, j);
+                    }
+                    s = newStr;
+                    i++;
                 }
-                return newStr;
+                return s;
             }
         }
     }
