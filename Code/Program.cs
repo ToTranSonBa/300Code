@@ -37,12 +37,14 @@ namespace Code
                 while (i <= n)
                 {
                     string newStr = "";
-                    while (s.Length > 0)
+                    int idx = 0;
+                    while (idx < s.Length)
                     {
-                        int j = 1;
-                        while (j < s.Length && s[0] == s[j]) { j++; }
-                        newStr = string.Concat(newStr, j, s[0]);
-                        s = s.Remove(0, j);
+                        int j = idx + 1;
+                        int count = 1;
+                        while (j < s.Length && s[idx] == s[j]) { j++; count++; }
+                        newStr = string.Concat(newStr, count, s[idx]);
+                        idx = j;
                     }
                     s = newStr;
                     i++;
