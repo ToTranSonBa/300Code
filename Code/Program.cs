@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Code
 {
@@ -11,10 +9,10 @@ namespace Code
             var newSolution = new Solution();
             string[] words = new string[] { "c", "b", "a", "c", "a", "a", "a", "b", "c" };
             int[] nums = new int[] { 5, 7, 7, 8, 8, 10 };
-            var result = newSolution.SearchRange(nums, 8);
+            var result = newSolution.CountAndSay(5);
             //foreach (var word in nums)
             //    Console.WriteLine(word);
-            Console.WriteLine(result.ToArray());
+            Console.WriteLine(result);
 
         }
 
@@ -31,36 +29,20 @@ namespace Code
          */
         public class Solution
         {
-            public bool IsValidSudoku(char[][] board)
+            public string CountAndSay(int n)
             {
-                HashSet<char>[] rows = new HashSet<char>[9];
-                HashSet<char>[] cols = new HashSet<char>[9];
-                HashSet<char>[] boxes = new HashSet<char>[9];
-                for (int i = 0; i < 9; i++)
-                {
-                    rows[i] = new HashSet<char>();
-                    cols[i] = new HashSet<char>();
-                    boxes[i] = new HashSet<char>();
-                }
-                for (int i = 0; i < 9; i++)
-                {
-                    for (int j = 0; j < 9; j++)
-                    {
-                        char c = board[i][j];
+                if (n == 1) return "1";
+                string s = CountAndSay(n - 1);
+                string newStr = "";
 
-                        if (c == '.')
-                            continue;
-                        int boxIdx = (i / 3) * 3 + (j / 3);
-                        if (rows[i].Contains(c) || cols[i].Contains(c) || boxes[boxIdx].Contains(c))
-                        {
-                            return false;
-                        }
-                        rows[i].Add(c);
-                        cols[i].Add(c);
-                        boxes[boxIdx].Add(c);
-                    }
+                while (s.Length > 0)
+                {
+                    int j = 1;
+                    while (j < s.Length && s[0] == s[j]) { j++; }
+                    newStr = string.Concat(newStr, j, s[0]);
+                    s = s.Remove(0, j);
                 }
-                return true;
+                return newStr;
             }
         }
     }
