@@ -9,8 +9,8 @@ namespace Code
         {
             var newSolution = new Solution();
             string[] words = new string[] { "c", "b", "a", "c", "a", "a", "a", "b", "c" };
-            int[] nums = new int[] { 2, 3, 6, 7 };
-            var result = newSolution.CombinationSum(nums, 7);
+            int[] nums = new int[] { 10, 1, 2, 7, 6, 1, 5 };
+            var result = newSolution.CombinationSum2(nums, 8);
             //foreach (var word in nums)
             //    Console.WriteLine(word);
             Console.WriteLine(result);
@@ -30,20 +30,12 @@ namespace Code
          */
         public class Solution
         {
-            public IList<IList<int>> CombinationSum(int[] candidates, int target)
+            public IList<IList<int>> CombinationSum2(int[] candidates, int target)
             {
                 Array.Sort(candidates);
                 List<IList<int>> list = new List<IList<int>>();
                 List<int> path = new List<int>();
                 FindSum(candidates, target, 0, list, path);
-                foreach (var lint in list)
-                {
-                    foreach (var item in lint)
-                    {
-                        Console.Write(item);
-                    }
-                    Console.WriteLine();
-                }
                 return list;
             }
 
@@ -61,8 +53,9 @@ namespace Code
                     if (candidates[i] <= target)
                     {
                         path.Add(candidates[i]);
-                        FindSum(candidates, target - candidates[i], i, list, path);
+                        FindSum(candidates, target - candidates[i], i + 1, list, path);
                         path.RemoveAt(l);
+                        while (i < candidates.Length - 1 && candidates[i] == candidates[i + 1]) i++;
                     }
                     else
                     {
