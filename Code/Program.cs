@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace Code
 {
@@ -9,8 +8,8 @@ namespace Code
         {
             var newSolution = new Solution();
             string[] words = new string[] { "c", "b", "a", "c", "a", "a", "a", "b", "c" };
-            int[] nums = new int[] { 10, 1, 2, 7, 6, 1, 5 };
-            var result = newSolution.CombinationSum2(nums, 8);
+            int[] nums = new int[] { 1, 2, 0 };
+            var result = newSolution.FirstMissingPositive(nums);
             //foreach (var word in nums)
             //    Console.WriteLine(word);
             Console.WriteLine(result);
@@ -30,39 +29,40 @@ namespace Code
          */
         public class Solution
         {
-            public IList<IList<int>> CombinationSum2(int[] candidates, int target)
+            public int FirstMissingPositive(int[] nums)
             {
-                Array.Sort(candidates);
-                List<IList<int>> list = new List<IList<int>>();
-                List<int> path = new List<int>();
-                FindSum(candidates, target, 0, list, path);
-                return list;
+                int n = nums.Length;
+
+                // Bước 1: đưa số về đúng vị trí
+                for (int i = 0; i < n; i++)
+                {
+                    while (
+                        nums[i] >= 1 &&
+                        nums[i] <= n &&
+                        nums[nums[i] - 1] != nums[i]
+                    )
+                    {
+                        Swap(nums, i, nums[i] - 1);
+                    }
+                }
+
+                // Bước 2: tìm số đầu tiên sai vị trí
+                for (int i = 0; i < n; i++)
+                {
+                    if (nums[i] != i + 1)
+                        return i + 1;
+                }
+
+                return n + 1;
             }
 
-            public void FindSum(int[] candidates, int target, int start, List<IList<int>> list, List<int> path)
+            private void Swap(int[] nums, int i, int j)
             {
-                if (target == 0)
-                {
-                    list.Add(new List<int>(path));
-                    return;
-                }
-                int l = path.Count;
-
-                for (int i = start; i < candidates.Length; i++)
-                {
-                    if (candidates[i] <= target)
-                    {
-                        path.Add(candidates[i]);
-                        FindSum(candidates, target - candidates[i], i + 1, list, path);
-                        path.RemoveAt(l);
-                        while (i < candidates.Length - 1 && candidates[i] == candidates[i + 1]) i++;
-                    }
-                    else
-                    {
-                        break;
-                    }
-                }
+                int temp = nums[i];
+                nums[i] = nums[j];
+                nums[j] = temp;
             }
         }
+
     }
 }
