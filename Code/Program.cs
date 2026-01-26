@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Code
 {
@@ -8,8 +9,8 @@ namespace Code
         {
             var newSolution = new Solution();
             string[] words = new string[] { "c", "b", "a", "c", "a", "a", "a", "b", "c" };
-            int[] nums = new int[] { 5, 7, 7, 8, 8, 10 };
-            var result = newSolution.CountAndSay(5);
+            int[] nums = new int[] { 2, 3, 6, 7 };
+            var result = newSolution.CombinationSum(nums, 7);
             //foreach (var word in nums)
             //    Console.WriteLine(word);
             Console.WriteLine(result);
@@ -29,27 +30,45 @@ namespace Code
          */
         public class Solution
         {
-            public string CountAndSay(int n)
+            public IList<IList<int>> CombinationSum(int[] candidates, int target)
             {
-                if (n == 1) return "1";
-                string s = "1";
-                int i = 2;
-                while (i <= n)
+                Array.Sort(candidates);
+                List<IList<int>> list = new List<IList<int>>();
+                List<int> path = new List<int>();
+                FindSum(candidates, target, 0, list, path);
+                foreach (var lint in list)
                 {
-                    string newStr = "";
-                    int idx = 0;
-                    while (idx < s.Length)
+                    foreach (var item in lint)
                     {
-                        int j = idx + 1;
-                        int count = 1;
-                        while (j < s.Length && s[idx] == s[j]) { j++; count++; }
-                        newStr = string.Concat(newStr, count, s[idx]);
-                        idx = j;
+                        Console.Write(item);
                     }
-                    s = newStr;
-                    i++;
+                    Console.WriteLine();
                 }
-                return s;
+                return list;
+            }
+
+            public void FindSum(int[] candidates, int target, int start, List<IList<int>> list, List<int> path)
+            {
+                if (target == 0)
+                {
+                    list.Add(new List<int>(path));
+                    return;
+                }
+                int l = path.Count;
+
+                for (int i = start; i < candidates.Length; i++)
+                {
+                    if (candidates[i] <= target)
+                    {
+                        path.Add(candidates[i]);
+                        FindSum(candidates, target - candidates[i], i, list, path);
+                        path.RemoveAt(l);
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
             }
         }
     }
