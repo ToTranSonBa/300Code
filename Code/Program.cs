@@ -8,11 +8,19 @@ namespace Code
         {
             var newSolution = new Solution();
             string[] words = new string[] { "c", "b", "a", "c", "a", "a", "a", "b", "c" };
-            int[] nums = new int[] { 1, 2, 0 };
-            var result = newSolution.FirstMissingPositive(nums);
+            int[] nums = new int[] { 0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1 };
+            int[] nums2 = new int[] { 4, 2, 0, 3, 2, 5 };
+            Console.WriteLine("Test case 1");
+
+            var result = newSolution.Trap(nums);
             //foreach (var word in nums)
             //    Console.WriteLine(word);
             Console.WriteLine(result);
+            Console.WriteLine("Test case 2");
+
+            result = newSolution.Trap(nums2);
+            Console.WriteLine(result);
+
 
         }
 
@@ -29,40 +37,33 @@ namespace Code
          */
         public class Solution
         {
-            public int FirstMissingPositive(int[] nums)
+            public int Trap(int[] height)
             {
-                int n = nums.Length;
+                int n = height.Length;
+                int left = 0, right = n - 1;
+                int leftMax = 0, rightMax = 0;
+                int water = 0;
 
-                // Bước 1: đưa số về đúng vị trí
-                for (int i = 0; i < n; i++)
+                while (left < right)
                 {
-                    while (
-                        nums[i] >= 1 &&
-                        nums[i] <= n &&
-                        nums[nums[i] - 1] != nums[i]
-                    )
+                    if (height[left] < height[right])
                     {
-                        Swap(nums, i, nums[i] - 1);
+                        leftMax = Math.Max(leftMax, height[left]);
+                        water += leftMax - height[left];
+                        left++;
+                    }
+                    else
+                    {
+                        rightMax = Math.Max(rightMax, height[right]);
+                        water += rightMax - height[right];
+                        right--;
                     }
                 }
 
-                // Bước 2: tìm số đầu tiên sai vị trí
-                for (int i = 0; i < n; i++)
-                {
-                    if (nums[i] != i + 1)
-                        return i + 1;
-                }
-
-                return n + 1;
-            }
-
-            private void Swap(int[] nums, int i, int j)
-            {
-                int temp = nums[i];
-                nums[i] = nums[j];
-                nums[j] = temp;
+                return water;
             }
         }
+
 
     }
 }
