@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text;
 
 namespace Code
 {
@@ -37,33 +38,37 @@ namespace Code
          */
         public class Solution
         {
-            public int Trap(int[] height)
+            public string Multiply(string num1, string num2)
             {
-                int n = height.Length;
-                int left = 0, right = n - 1;
-                int leftMax = 0, rightMax = 0;
-                int water = 0;
+                if (num1 == "0" || num2 == "0") return "0";
 
-                while (left < right)
+                int n = num1.Length;
+                int m = num2.Length;
+                int[] res = new int[n + m];
+
+                for (int i = n - 1; i >= 0; i--)
                 {
-                    if (height[left] < height[right])
+                    for (int j = m - 1; j >= 0; j--)
                     {
-                        leftMax = Math.Max(leftMax, height[left]);
-                        water += leftMax - height[left];
-                        left++;
-                    }
-                    else
-                    {
-                        rightMax = Math.Max(rightMax, height[right]);
-                        water += rightMax - height[right];
-                        right--;
+                        int mul = (num1[i] - '0') * (num2[j] - '0');
+                        int sum = mul + res[i + j + 1];
+
+                        res[i + j + 1] = sum % 10;
+                        res[i + j] += sum / 10;
                     }
                 }
 
-                return water;
+                // build result string (skip leading zeros)
+                var sb = new StringBuilder();
+                foreach (int digit in res)
+                {
+                    if (sb.Length == 0 && digit == 0) continue;
+                    sb.Append(digit);
+                }
+
+                return sb.ToString();
             }
         }
-
 
     }
 }
